@@ -268,7 +268,7 @@ class OcrService : Service() {
             }
             val api = tess!!
             api.setImage(bmp)
-            val out = api.utf8Text?.trim().orEmpty()
+            val out = api.getUTF8Text()?.trim().orEmpty()
             if (out.isEmpty()) "No text found." else out
         } catch (e: Exception) {
             "OCR error: ${e.message}"
